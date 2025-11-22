@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Application | Bright Future School</title>
+    <style>
+
+
+
+        :root {
+            --primary-color: #3a86ff;
+            --secondary-color: #ff006e;
+            --accent-color: #8338ec;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary-color: #4d94ff;
+            --secondary-color: #ff3385;
+            --accent-color: #9a4dff;
+            --text-color: #f0f0f0;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --border-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-color);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Form Styles */
+        .form-container {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+
+        .form-col {
+            flex: 1;
+            min-width: 250px;
+            padding: 0 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(58, 134, 255, 0.2);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: block;
+            margin: 2rem auto 0;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* Fees Table */
+        .fees-container {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .fees-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .fees-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .fees-table th, .fees-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .fees-table th {
+            background-color: rgba(58, 134, 255, 0.1);
+            font-weight: 600;
+        }
+
+        .fees-table tr:hover {
+            background-color: rgba(58, 134, 255, 0.05);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .contact-text {
+            margin-bottom: 1.5rem;
+        }
+
+        .email-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .email-btn:hover {
+            background-color: #e6005c;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card-bg);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links li {
+            margin: 0 1rem;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem 0;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+            }
+
+            .nav-links li {
+                margin: 0 0.5rem;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab-btn {
+                padding: 0.8rem 1rem;
+                font-size: 1rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            .form-col {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">Heza<span>Deflourish</span></a>
+                <ul class="nav-links">
+                    <li><a href="index2.html">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#admission" class="active">Admission</a></li>
+                    <li><a href="#academics">Academics</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Admission Application</h1>
+            <p>Begin your child's educational journey with us. Complete the application form for nursery, primary, or secondary school admission.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="nursery">Nursery</button>
+            <button class="tab-btn" data-tab="primary">Primary</button>
+            <button class="tab-btn" data-tab="secondary">Secondary</button>
+        </div>
+
+        <!-- Nursery Tab Content -->
+        <div class="tab-content active" id="nursery">
+            <!-- Nursery Form -->
+            <div class="form-container">
+                <h2 class="form-title">Nursery Admission Form</h2>
+                <form id="nurseryForm">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="childName">Child's Full Name</label>
+                                <input type="text" id="childName" name="childName" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="childDob">Date of Birth</label>
+                                <input type="date" id="childDob" name="childDob" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="parentName">Parent/Guardian Name</label>
+                                <input type="text" id="parentName" name="parentName" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="parentEmail">Email Address</label>
+                                <input type="email" id="parentEmail" name="parentEmail" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="parentPhone">Phone Number</label>
+                                <input type="tel" id="parentPhone" name="parentPhone" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="nurseryClass">Class Applying For</label>
+                                <select id="nurseryClass" name="nurseryClass" required>
+                                    <option value="">Select Class</option>
+                                    <option value="playgroup">Pre-Nursery(1.5-2.5 years)</option>
+                                    <option value="nursery1">Nursery 1 (2.5-3.5 years)</option>
+                                    <option value="nursery2">Nursery 2 (3.5-4.5 years)</option>
+                                    <option value="reception">Pre-Basic (4.5-5.5 years)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="previousSchool">Previous School/Crèche (if any)</label>
+                        <input type="text" id="previousSchool" name="previousSchool">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medicalInfo">Medical Information/Allergies</label>
+                        <textarea id="medicalInfo" name="medicalInfo" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalInfo">Additional Information</label>
+                        <textarea id="additionalInfo" name="additionalInfo" rows="3" placeholder="Any other information you'd like to share..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Application</button>
+                </form>
+            </div>
+
+            <!-- Nursery Fees -->
+            <div class="fees-container">
+                <h2 class="fees-title">Nursery School Fees</h2>
+                <table class="fees-table">
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Tuition Fee (Per Term)</th>
+                            <th>Registration Fee</th>
+                            <th>Development Levy (Annual)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pre-Nursery</td>
+                            <td>₦85,000</td>
+                            <td>₦10,000</td>
+                            <td>₦15,000</td>
+                        </tr>
+                        <tr>
+                            <td>Nursery 1</td>
+                            <td>₦95,000</td>
+                            <td>₦10,000</td>
+                            <td>₦15,000</td>
+                        </tr>
+                        <tr>
+                            <td>Nursery 2</td>
+                            <td>₦105,000</td>
+                            <td>₦10,000</td>
+                            <td>₦15,000</td>
+                        </tr>
+                        <tr>
+                            <td>Pre-Basic</td>
+                            <td>₦115,000</td>
+                            <td>₦10,000</td>
+                            <td>₦15,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 1rem; font-style: italic;">Note: All fees are payable at the beginning of each term. Discounts available for siblings.</p>
+            </div>
+        </div>
+
+        <!-- Primary Tab Content -->
+        <div class="tab-content" id="primary">
+            <!-- Primary Form -->
+            <div class="form-container">
+                <h2 class="form-title">Primary School Admission Form</h2>
+                <form id="primaryForm">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="primaryChildName">Child's Full Name</label>
+                                <input type="text" id="primaryChildName" name="primaryChildName" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="primaryChildDob">Date of Birth</label>
+                                <input type="date" id="primaryChildDob" name="primaryChildDob" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="primaryParentName">Parent/Guardian Name</label>
+                                <input type="text" id="primaryParentName" name="primaryParentName" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="primaryParentEmail">Email Address</label>
+                                <input type="email" id="primaryParentEmail" name="primaryParentEmail" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="primaryParentPhone">Phone Number</label>
+                                <input type="tel" id="primaryParentPhone" name="primaryParentPhone" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="primaryClass">Class Applying For</label>
+                                <select id="primaryClass" name="primaryClass" required>
+                                    <option value="">Select Class</option>
+                                    <option value="primary1">Primary 1</option>
+                                    <option value="primary2">Primary 2</option>
+                                    <option value="primary3">Primary 3</option>
+                                    <option value="primary4">Primary 4</option>
+                                    <option value="primary5">Primary 5</option>
+                                    <option value="primary6">Primary 6</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="primaryPreviousSchool">Previous School</label>
+                        <input type="text" id="primaryPreviousSchool" name="primaryPreviousSchool" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="primaryReason">Reason for Transfer (if applicable)</label>
+                        <textarea id="primaryReason" name="primaryReason" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="primaryMedicalInfo">Medical Information/Allergies</label>
+                        <textarea id="primaryMedicalInfo" name="primaryMedicalInfo" rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Application</button>
+                </form>
+            </div>
+
+            <!-- Primary Fees -->
+            <div class="fees-container">
+                <h2 class="fees-title">Primary School Fees</h2>
+                <table class="fees-table">
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Tuition Fee (Per Term)</th>
+                            <th>Registration Fee</th>
+                            <th>Development Levy (Annual)</th>
+                            <th>PTA Levy (Annual)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Primary 1-2</td>
+                            <td>₦120,000</td>
+                            <td>₦15,000</td>
+                            <td>₦20,000</td>
+                            <td>₦5,000</td>
+                        </tr>
+                        <tr>
+                            <td>Primary 3-4</td>
+                            <td>₦135,000</td>
+                            <td>₦15,000</td>
+                            <td>₦20,000</td>
+                            <td>₦5,000</td>
+                        </tr>
+                        <tr>
+                            <td>Primary 5-6</td>
+                            <td>₦150,000</td>
+                            <td>₦15,000</td>
+                            <td>₦20,000</td>
+                            <td>₦5,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 1rem; font-style: italic;">Note: All fees are payable at the beginning of each term. Discounts available for siblings.</p>
+            </div>
+        </div>
+
+        <!-- Secondary Tab Content -->
+        <div class="tab-content" id="secondary">
+            <!-- Secondary Form -->
+            <div class="form-container">
+                <h2 class="form-title">Secondary School Admission Form</h2>
+                <form id="secondaryForm">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="secondaryStudentName">Student's Full Name</label>
+                                <input type="text" id="secondaryStudentName" name="secondaryStudentName" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="secondaryStudentDob">Date of Birth</label>
+                                <input type="date" id="secondaryStudentDob" name="secondaryStudentDob" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="secondaryParentName">Parent/Guardian Name</label>
+                                <input type="text" id="secondaryParentName" name="secondaryParentName" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="secondaryParentEmail">Email Address</label>
+                                <input type="email" id="secondaryParentEmail" name="secondaryParentEmail" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="secondaryParentPhone">Phone Number</label>
+                                <input type="tel" id="secondaryParentPhone" name="secondaryParentPhone" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="secondaryClass">Class Applying For</label>
+                                <select id="secondaryClass" name="secondaryClass" required>
+                                    <option value="">Select Class</option>
+                                    <option value="jss1">JSS 1</option>
+                                    <option value="jss2">JSS 2</option>
+                                    <option value="jss3">JSS 3</option>
+                                    <option value="ss1">SS 1</option>
+                                    <option value="ss2">SS 2</option>
+                                    <option value="ss3">SS 3</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="secondaryPreviousSchool">Previous School</label>
+                        <input type="text" id="secondaryPreviousSchool" name="secondaryPreviousSchool" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="secondaryLastResult">Last Academic Result (Upload)</label>
+                        <input type="file" id="secondaryLastResult" name="secondaryLastResult" accept=".pdf,.jpg,.png">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="secondarySubjects">Intended Subjects (for SS students)</label>
+                        <textarea id="secondarySubjects" name="secondarySubjects" rows="3" placeholder="List the subjects you intend to study..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="secondaryExtracurricular">Extracurricular Interests</label>
+                        <textarea id="secondaryExtracurricular" name="secondaryExtracurricular" rows="3" placeholder="Sports, arts, clubs, etc..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Application</button>
+                </form>
+            </div>
+
+            <!-- Secondary Fees -->
+            <div class="fees-container">
+                <h2 class="fees-title">Secondary School Fees</h2>
+                <table class="fees-table">
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Tuition Fee (Per Term)</th>
+                            <th>Registration Fee</th>
+                            <th>Development Levy (Annual)</th>
+                            <th>PTA Levy (Annual)</th>
+                            <th>Science Lab Fee (Annual)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>JSS 1-3</td>
+                            <td>₦180,000</td>
+                            <td>₦20,000</td>
+                            <td>₦25,000</td>
+                            <td>₦7,000</td>
+                            <td>₦10,000</td>
+                        </tr>
+                        <tr>
+                            <td>SS 1-3</td>
+                            <td>₦220,000</td>
+                            <td>₦20,000</td>
+                            <td>₦25,000</td>
+                            <td>₦7,000</td>
+                            <td>₦15,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 1rem; font-style: italic;">Note: All fees are payable at the beginning of each term. Discounts available for siblings.</p>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <h2 class="contact-title">Have Questions?</h2>
+            <p class="contact-text">Feel free to reach out to us for any inquiries about admission or school programs.</p>
+            <button class="email-btn" id="emailBtn">
+                <i class="fas fa-envelope"></i> Send Us an Email
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="admission.html">Admission</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <p class="copyright">&copy; 2023 Bright Future School. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Font Awesome for Icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Check for saved theme preference or use system preference
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            themeToggle.innerHTML = isDarkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // Tab Functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                btn.classList.add('active');
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Email Button
+        const emailBtn = document.getElementById('emailBtn');
+        emailBtn.addEventListener('click', () => {
+            const email = 'onwubikojohnchukwudi@gmail.com';
+            const subject = 'Inquiry About Admission';
+            const body = 'Hello, I would like to inquire about admission at Heza Deflourish Xclusive School.';
+            
+            window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+
+        // Form Submission (Basic)
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your application! We will contact you shortly.');
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
